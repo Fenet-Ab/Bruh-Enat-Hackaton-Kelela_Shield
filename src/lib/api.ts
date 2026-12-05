@@ -38,7 +38,7 @@ import type {
 /* ------------------------------------------------------------------ */
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://kelela-backend.onrender.com";
 export const API_PREFIX = "/api/v1";
 
 /** Cookie names set by the backend (see backend/app/api/deps.py). */
