@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/*
+  Kelela design tokens.
+  Palette intent: safety, trust, dignity, privacy, calm confidence.
+  - brand      : deep midnight navy-plum (primary identity)
+  - lavender   : soft supporting violet
+  - canvas     : warm off-white surfaces
+  - safe       : muted teal/green for positive states
+  - caution    : carefully limited amber
+  - critical   : restrained, used sparingly (never alarm-red everywhere)
+*/
+@theme {
+  --color-brand-50: #f5f4fb;
+  --color-brand-100: #ebe8f7;
+  --color-brand-200: #d8d2ee;
+  --color-brand-300: #b9aee0;
+  --color-brand-400: #9382c9;
+  --color-brand-500: #705cb0;
+  --color-brand-600: #594694;
+  --color-brand-700: #483978;
+  --color-brand-800: #332a56;
+  --color-brand-900: #241d40;
+  --color-brand-950: #16112b;
+
+  --color-lavender-50: #f7f6fd;
+  --color-lavender-100: #efedfb;
+  --color-lavender-200: #e2ddf7;
+  --color-lavender-300: #cbc2ef;
+
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f2ec;
+  --color-line: #e7e2d9;
+  --color-line-strong: #d6cec0;
+
+  --color-ink: #211d33;
+  --color-body: #4b4759;
+  --color-subtle: #726d80;
+
+  --color-safe-50: #edf7f3;
+  --color-safe-100: #d5ece2;
+  --color-safe-200: #aedcc8;
+  --color-safe-500: #2f8f6e;
+  --color-safe-600: #24765a;
+  --color-safe-700: #1c5c46;
+
+  --color-caution-50: #fdf7e9;
+  --color-caution-100: #f9ecc8;
+  --color-caution-200: #f0d894;
+  --color-caution-500: #bd8a2c;
+  --color-caution-600: #986c20;
+  --color-caution-700: #755219;
+
+  --color-critical-50: #fbefee;
+  --color-critical-100: #f6dcd9;
+  --color-critical-500: #b2453f;
+  --color-critical-600: #943833;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ethiopic: var(--font-ethiopic), "Noto Sans Ethiopic", "Nyala",
+    "Abyssinica SIL", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(33, 29, 51, 0.04),
+    0 1px 3px rgba(33, 29, 51, 0.06);
+  --shadow-card: 0 1px 2px rgba(33, 29, 51, 0.04),
+    0 8px 24px -12px rgba(36, 29, 64, 0.16);
+  --shadow-lifted: 0 2px 4px rgba(33, 29, 51, 0.05),
+    0 20px 40px -20px rgba(36, 29, 64, 0.28);
+
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  :lang(am),
+  .font-ethiopic {
+    font-family: var(--font-ethiopic);
+  }
+
+  /* Consistent, visible keyboard focus across the product. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+
+  dialog::backdrop {
+    background-color: rgba(22, 17, 43, 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Thin, calm scrollbars for panel areas. */
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+/* Interface preferences set from Settings. Applied to <html>. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+.text-large {
+  font-size: 112.5%;
+}
